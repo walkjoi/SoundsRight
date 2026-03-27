@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 240px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1e1e2e;
+    color: #e0e0e0;
+  }
+}
+
+.popup {
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.version {
+  font-size: 11px;
+  color: #999;
+}
+
+.section {
+  margin-bottom: 14px;
+}
+
+.section label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .section label {
+    color: #aaa;
+  }
+}
+
+.speed-group {
+  display: flex;
+  gap: 4px;
+}
+
+.speed-btn {
+  flex: 1;
+  padding: 6px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.speed-btn:hover {
+  background: #eee;
+}
+
+.speed-btn.active {
+  background: #333;
+  color: #fff;
+  border-color: #333;
+}
+
+@media (prefers-color-scheme: dark) {
+  .speed-btn {
+    background: #2a2a3e;
+    border-color: #404060;
+    color: #e0e0e0;
+  }
+
+  .speed-btn:hover {
+    background: #353550;
+  }
+
+  .speed-btn.active {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #fff;
+  }
+}
+
+.test-btn {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.test-btn:hover:not(:disabled) {
+  background: #555;
+}
+
+.test-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (prefers-color-scheme: dark) {
+  .test-btn {
+    background: #6366f1;
+  }
+
+  .test-btn:hover:not(:disabled) {
+    background: #5558e6;
+  }
+}
+
+.footer {
+  text-align: center;
+}
+
+.footer a {
+  font-size: 11px;
+  color: #999;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #666;
+  text-decoration: underline;
+}
