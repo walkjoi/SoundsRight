@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Checkmark -->
+  <polyline points="12,68 40,96 76,36" fill="none" stroke="#4E8C64" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sound wave arcs -->
+  <path d="M88,42 C102,56 102,72 88,86" fill="none" stroke="#4E8C64" stroke-width="12" stroke-linecap="round"/>
+  <path d="M104,26 C126,48 126,80 104,102" fill="none" stroke="#4E8C64" stroke-width="12" stroke-linecap="round" opacity="0.5"/>
+</svg>

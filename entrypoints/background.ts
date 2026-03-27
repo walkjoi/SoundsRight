@@ -69,5 +69,5 @@ export default defineBackground(() => {
     }
   });
 
-  console.log("Read4Me background service worker started");
+  console.log("SoundsRight background service worker started");
 });

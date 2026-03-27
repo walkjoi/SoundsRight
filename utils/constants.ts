@@ -1,5 +1,4 @@
-// Cloudflare Worker URL - update this after deploying your own worker
-export const CF_WORKER_URL = "https://read4me-tts.joi-yue-zou.workers.dev";
+export const CF_WORKER_URL = import.meta.env.VITE_CF_WORKER_URL as string;
 
 export const DEFAULT_VOICE = "en-US-AvaNeural";
 

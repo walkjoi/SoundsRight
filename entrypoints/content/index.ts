@@ -89,7 +89,7 @@ async function requestTTS(text: string, rate: string): Promise<void> {
     setWidgetState("playing");
     await playAudio(response.audioData as number[]);
   } catch (error) {
-    console.error("Read4Me TTS error:", error);
+    console.error("SoundsRight TTS error:", error);
     try {
       fallbackSpeak(text, rate);
       setWidgetState("playing");
@@ -136,7 +136,7 @@ function cycleSpeed(): void {
 }
 
 function updateSpeedLabel(): void {
-  const label = widgetEl?.querySelector(".r4m-speed");
+  const label = widgetEl?.querySelector(".sr-speed");
   if (label) label.textContent = currentSpeed;
 }
 
@@ -147,15 +147,15 @@ function setWidgetState(state: WidgetState): void {
   if (!widgetEl) return;
 
   const playBtn = widgetEl.querySelector(
-    ".r4m-play",
+    ".sr-play",
   ) as HTMLButtonElement | null;
   const repeatBtn = widgetEl.querySelector(
-    ".r4m-repeat",
+    ".sr-repeat",
   ) as HTMLButtonElement | null;
 
   if (!playBtn || !repeatBtn) return;
 
-  playBtn.classList.remove("r4m-loading", "r4m-error");
+  playBtn.classList.remove("sr-loading", "sr-error");
   playBtn.innerHTML = ICON_PLAY;
   repeatBtn.disabled = true;
 
@@ -163,7 +163,7 @@ function setWidgetState(state: WidgetState): void {
     case "ready":
       break;
     case "loading":
-      playBtn.classList.add("r4m-loading");
+      playBtn.classList.add("sr-loading");
       playBtn.innerHTML = ICON_SPINNER;
       break;
     case "playing":
@@ -176,7 +176,7 @@ function setWidgetState(state: WidgetState): void {
       repeatBtn.disabled = false;
       break;
     case "error":
-      playBtn.classList.add("r4m-error");
+      playBtn.classList.add("sr-error");
       break;
   }
 }
@@ -219,23 +219,23 @@ function positionWidget(rect: DOMRect): void {
 const ICON_PLAY = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6V2z"/></svg>`;
 const ICON_PAUSE = `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg>`;
 const ICON_REPEAT = `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M11 1l3 3-3 3V5H5a3 3 0 000 6h1v2H5a5 5 0 010-10h6V1zM10 11v2H5l-3-3 3-3v2h5z"/></svg>`;
-const ICON_SPINNER = `<div class="r4m-spinner"></div>`;
+const ICON_SPINNER = `<div class="sr-spinner"></div>`;
 
 function createWidgetDOM(): HTMLElement {
   const widget = document.createElement("div");
-  widget.className = "r4m-widget";
+  widget.className = "sr-widget";
   widget.setAttribute("role", "toolbar");
-  widget.setAttribute("aria-label", "Read4Me");
+  widget.setAttribute("aria-label", "SoundsRight");
 
   widget.innerHTML = `
-    <button class="r4m-btn r4m-play" aria-label="Play" title="Play">${ICON_PLAY}</button>
-    <button class="r4m-btn r4m-repeat" aria-label="Repeat" title="Repeat" disabled>${ICON_REPEAT}</button>
-    <button class="r4m-btn r4m-speed" aria-label="Speed" title="Change speed">${currentSpeed}</button>
+    <button class="sr-btn sr-play" aria-label="Play" title="Play">${ICON_PLAY}</button>
+    <button class="sr-btn sr-repeat" aria-label="Repeat" title="Repeat" disabled>${ICON_REPEAT}</button>
+    <button class="sr-btn sr-speed" aria-label="Speed" title="Change speed">${currentSpeed}</button>
   `;
 
-  const playBtn = widget.querySelector(".r4m-play") as HTMLButtonElement;
-  const repeatBtn = widget.querySelector(".r4m-repeat") as HTMLButtonElement;
-  const speedBtn = widget.querySelector(".r4m-speed") as HTMLButtonElement;
+  const playBtn = widget.querySelector(".sr-play") as HTMLButtonElement;
+  const repeatBtn = widget.querySelector(".sr-repeat") as HTMLButtonElement;
+  const speedBtn = widget.querySelector(".sr-speed") as HTMLButtonElement;
 
   playBtn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -295,7 +295,7 @@ async function showWidget(
   lastAudioData = null;
 
   const ui = await createShadowRootUi(ctx, {
-    name: "read4me-widget",
+    name: "soundsright-widget",
     position: "inline",
     onMount(container) {
       const widget = createWidgetDOM();

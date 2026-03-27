@@ -8,7 +8,7 @@ const version = manifest.version;
 app.innerHTML = `
   <div class="popup">
     <div class="header">
-      <h1>Read4Me</h1>
+      <h1>SoundsRight</h1>
       <span class="version">v${version}</span>
     </div>
     <div class="section">
@@ -19,7 +19,7 @@ app.innerHTML = `
       <button id="test-btn" class="test-btn">Test Voice</button>
     </div>
     <div class="footer">
-      <a href="https://github.com/user/read4me/issues" target="_blank">Report Issue</a>
+      <a href="https://github.com/walkjoi/soundsright/issues" target="_blank">Report Issue</a>
     </div>
   </div>
 `;
@@ -65,7 +65,7 @@ testBtn.addEventListener("click", async () => {
 
     const response = await browser.runtime.sendMessage({
       type: "TTS_REQUEST",
-      text: "Hello, I am Read4Me. How does this sound?",
+      text: "Hello, I am SoundsRight. How does this sound?",
       rate,
     });
 

@@ -2,8 +2,8 @@ import { defineConfig } from "wxt";
 
 export default defineConfig({
   manifest: {
-    name: "Read4Me",
-    description: "Natural English TTS for selected text on any webpage",
+    name: "SoundsRight",
+    description: "Hear any English text the way a native speaker would say it",
     version: "0.1.0",
     permissions: ["activeTab", "storage"],
     host_permissions: ["https://*.workers.dev/*"],

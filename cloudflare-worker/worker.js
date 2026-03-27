@@ -1,5 +1,5 @@
 /**
- * Read4Me - Cloudflare Worker TTS Proxy
+ * SoundsRight - Cloudflare Worker TTS Proxy
  *
  * Proxies text-to-speech requests to Microsoft Edge's neural TTS service.
  * Required because browser WebSocket APIs cannot set the custom headers
