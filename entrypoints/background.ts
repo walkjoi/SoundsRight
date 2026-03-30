@@ -1,3 +1,5 @@
+import { fetchDictionary } from "../utils/dictionary";
+
 const cache = new AudioCache(10);
 
 async function fetchTTSAudio(
@@ -28,7 +30,6 @@ async function fetchTTSAudio(
 }
 
 export default defineBackground(() => {
-  // Handle TTS requests from content scripts
   browser.runtime.onMessage.addListener(
     (message: Record<string, unknown>, _sender, sendResponse) => {
       if (message.type === "TTS_REQUEST") {
@@ -50,12 +51,33 @@ export default defineBackground(() => {
             });
           });
 
-        return true; // Keep message channel open for async response
+        return true;
+      }
+
+      if (message.type === "DICT_REQUEST") {
+        const word = message.word as string;
+
+        fetchDictionary(word)
+          .then((data) => {
+            if (data) {
+              sendResponse({ type: "DICT_RESULT", data });
+            } else {
+              sendResponse({ type: "DICT_ERROR", error: "Word not found" });
+            }
+          })
+          .catch((error: unknown) => {
+            console.error("Dictionary fetch error:", error);
+            sendResponse({
+              type: "DICT_ERROR",
+              error: error instanceof Error ? error.message : "Unknown error",
+            });
+          });
+
+        return true;
       }
     },
   );
 
-  // Handle keyboard shortcut
   browser.commands.onCommand.addListener(async (command: string) => {
     if (command === "play-selection") {
       const tabs = await browser.tabs.query({

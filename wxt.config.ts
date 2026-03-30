@@ -4,7 +4,7 @@ export default defineConfig({
   manifest: {
     name: "SoundsRight",
     description: "Hear any English text the way a native speaker would say it",
-    version: "0.1.0",
+    version: "0.2.0",
     permissions: ["activeTab", "storage"],
     host_permissions: ["https://*.workers.dev/*"],
     commands: {

@@ -8,14 +8,24 @@ const version = manifest.version;
 app.innerHTML = `
   <div class="popup">
     <div class="header">
-      <h1>SoundsRight</h1>
+      <div class="header-left">
+        <img src="/logo.svg" alt="" class="logo" width="20" height="20" />
+        <h1>SoundsRight</h1>
+      </div>
       <span class="version">v${version}</span>
     </div>
-    <div class="section">
+    <div class="card">
       <label>Speed</label>
       <div class="speed-group" id="speed-group"></div>
     </div>
-    <div class="section">
+    <div class="card">
+      <div class="toggle-row">
+        <label>Auto-play</label>
+        <button class="toggle" id="autoplay-toggle" aria-label="Toggle auto-play"></button>
+      </div>
+      <p class="hint">Automatically read selected text aloud</p>
+    </div>
+    <div class="card">
       <button id="test-btn" class="test-btn">Test Voice</button>
     </div>
     <div class="footer">
@@ -26,6 +36,7 @@ app.innerHTML = `
 
 const speedGroup = document.getElementById("speed-group")!;
 const testBtn = document.getElementById("test-btn") as HTMLButtonElement;
+const autoPlayToggle = document.getElementById("autoplay-toggle") as HTMLButtonElement;
 
 function renderSpeedButtons(active: SpeedLabel): void {
   speedGroup.innerHTML = "";
@@ -41,13 +52,29 @@ function renderSpeedButtons(active: SpeedLabel): void {
   }
 }
 
-// Load current speed
-browser.storage.local.get("speed").then((result) => {
+function renderAutoPlayToggle(enabled: boolean): void {
+  autoPlayToggle.classList.toggle("toggle-on", enabled);
+}
+
+// Load settings
+browser.storage.local.get(["speed", "autoPlay"]).then((result) => {
   const speed: SpeedLabel =
     result["speed"] && SPEED_CYCLE.includes(result["speed"] as SpeedLabel)
       ? (result["speed"] as SpeedLabel)
       : "1x";
   renderSpeedButtons(speed);
+
+  const autoPlay = typeof result["autoPlay"] === "boolean" ? result["autoPlay"] : false;
+  renderAutoPlayToggle(autoPlay as boolean);
+});
+
+// Auto-play toggle
+autoPlayToggle.addEventListener("click", async () => {
+  const result = await browser.storage.local.get("autoPlay");
+  const current = typeof result["autoPlay"] === "boolean" ? result["autoPlay"] : false;
+  const next = !current;
+  await browser.storage.local.set({ autoPlay: next });
+  renderAutoPlayToggle(next as boolean);
 });
 
 // Test button
