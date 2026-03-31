@@ -46,15 +46,14 @@ function positionWidget(el: HTMLElement, rect: DOMRect, widgetHeight: number): v
     top = rect.bottom + OFFSET;
   }
 
-  let left = rect.left + rect.width / 2;
-  const halfWidth = currentMode === "word" ? 140 : 65;
-  left = Math.max(OFFSET + halfWidth, Math.min(left, window.innerWidth - OFFSET - halfWidth));
+  const widgetWidth = currentMode === "word" ? 280 : 130;
+  let left = rect.left + rect.width / 2 - widgetWidth / 2;
+  left = Math.max(OFFSET, Math.min(left, window.innerWidth - OFFSET - widgetWidth));
 
   el.style.position = "fixed";
   el.style.zIndex = "2147483647";
   el.style.top = `${top}px`;
   el.style.left = `${left}px`;
-  el.style.transform = "translateX(-50%)";
 }
 
 async function showWidget(
@@ -99,21 +98,20 @@ async function showWidget(
   currentUi = ui;
 }
 
+function isEnglish(text: string): boolean {
+  // Must contain at least one Latin letter
+  if (!/[a-zA-Z]/.test(text)) return false;
+  // Reject if text contains CJK, Cyrillic, Arabic, Devanagari, Thai, or Korean characters
+  // Allows smart quotes, em dashes, non-breaking spaces, and other common Unicode punctuation
+  return !/[\u0400-\u052F\u0600-\u077F\u0900-\u097F\u0E00-\u0E7F\u1100-\u11FF\u3000-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/.test(text);
+}
+
 function getSelectedText(): { text: string; rect: DOMRect } | null {
   const selection = window.getSelection();
   if (!selection || selection.isCollapsed) return null;
 
   const text = selection.toString().trim().replace(/\s+/g, " ");
-  if (!text) return null;
-
-  const active = document.activeElement;
-  if (
-    active instanceof HTMLInputElement ||
-    active instanceof HTMLTextAreaElement ||
-    active?.getAttribute("contenteditable") === "true"
-  ) {
-    return null;
-  }
+  if (!text || !isEnglish(text)) return null;
 
   const range = selection.getRangeAt(0);
   const rect = range.getBoundingClientRect();

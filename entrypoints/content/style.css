@@ -5,22 +5,22 @@
 @keyframes sr-fade-in {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(4px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
 }
 
 @keyframes sr-fade-out {
   from {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateX(-50%) translateY(4px);
+    transform: translateY(4px);
   }
 }
 
@@ -45,10 +45,8 @@
   display: inline-flex;
   flex-direction: column;
   padding: 6px 10px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(224, 224, 224, 0.6);
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
   border-radius: 12px;
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.1),
@@ -271,10 +269,8 @@
   gap: 2px;
   padding: 6px;
   min-width: 160px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(224, 224, 224, 0.6);
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
   border-radius: 10px;
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.1),
@@ -348,8 +344,8 @@
 
 @media (prefers-color-scheme: dark) {
   .sr-widget {
-    background: rgba(30, 30, 46, 0.88);
-    border-color: rgba(64, 64, 96, 0.6);
+    background: #1e1e2e;
+    border-color: #404060;
     box-shadow:
       0 4px 16px rgba(0, 0, 0, 0.25),
       0 1px 3px rgba(0, 0, 0, 0.15);
@@ -396,8 +392,8 @@
   }
 
   .sr-dropdown {
-    background: rgba(30, 30, 46, 0.92);
-    border-color: rgba(64, 64, 96, 0.6);
+    background: #1e1e2e;
+    border-color: #404060;
     box-shadow:
       0 4px 16px rgba(0, 0, 0, 0.3),
       0 1px 3px rgba(0, 0, 0, 0.2);
